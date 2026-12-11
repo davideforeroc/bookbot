@@ -1,27 +1,26 @@
-def get_num_words(file_contents) -> str:
-    file_contents = file_contents.split()
-    return f"Found {len(file_contents)} total words"
+def get_num_words(text: str) -> int:
+    """Return the total number of whitespace-separated words in ``text``."""
+    return len(text.split())
 
-def get_num_characters(file_contents: str) -> dict:
-    dictionary = {}
-    for i in file_contents.lower():
-        if i not in dictionary:
-            dictionary[i] = 1
-        else:
-            dictionary[i] += 1
-    return dictionary
 
-def sort_on(items):
-    return items["num"]
+def get_char_counts(text: str) -> dict[str, int]:
+    """Return a case-insensitive frequency map of every character in ``text``."""
+    counts: dict[str, int] = {}
+    for char in text.lower():
+        counts[char] = counts.get(char, 0) + 1
+    return counts
 
-def sort_list(dict_list: list) -> list:
-    return dict_list.sort(reverse=True, key=sort_on)
 
-def get_sorted_list_of_dictionaries(dictionary: dict) -> list:
-    characters = []
-    for key in dictionary:
-        if str(key).isalpha():
-            character = {"char": key, "num": dictionary[key]}
-            characters.append(character)
-    sort_list(characters)
+def _sort_by_count(item: dict[str, int]) -> int:
+    return item["num"]
+
+
+def get_sorted_char_list(char_counts: dict[str, int]) -> list[dict]:
+    """Return alphabetic characters sorted by frequency, descending."""
+    characters = [
+        {"char": char, "num": count}
+        for char, count in char_counts.items()
+        if char.isalpha()
+    ]
+    characters.sort(key=_sort_by_count, reverse=True)
     return characters
